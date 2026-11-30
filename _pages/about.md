@@ -38,24 +38,9 @@ classes: wide
 
 ## Ma façon de travailler
 
-<div class="humain">
-<div class="humain__bloc humain__forces">
-<h3>Mes forces</h3>
-<ul>
-<li><strong>Je pars de la question du terrain.</strong><span>Avant d'ouvrir un fichier, je demande qui va utiliser le résultat, et pour décider quoi.</span></li>
-<li><strong>Je vérifie avant de présenter.</strong><span>Un chiffre que je montre, je l'ai contrôlé.</span></li>
-<li><strong>Je vais au bout.</strong><span>Je n'ai qu'une parole, et je termine ce que je commence.</span></li>
-<li><strong>J'accompagne jusqu'à ce que l'outil serve.</strong><span>Un tableau de bord n'a de valeur que si l'équipe s'en sert sans moi.</span></li>
-</ul>
-</div>
-<div class="humain__bloc humain__vigilance">
-<h3>Mes points de vigilance</h3>
-<ul>
-<li><strong>Je suis exigeante, parfois trop.</strong><span>Je peux continuer à peaufiner ce qui est déjà suffisant.</span></li>
-<li><strong>J'ai besoin de comprendre le pourquoi d'un changement.</strong><span>Un changement brusque et sans explication me freine. Avec une raison claire, je m'y mets.</span></li>
-<li><strong>Je ne parle pas en premier.</strong><span>En réunion, je prends le temps de réfléchir avant de donner mon avis. Mon silence n'est pas un manque d'intérêt.</span></li>
-</ul>
-</div>
+<div class="bloc-texte humain-texte">
+<p>Au travail, je pars toujours de la question du terrain : qui va utiliser le résultat, et pour décider quoi ? Je vérifie un chiffre avant de le montrer. Je n'ai qu'une parole, et je vais au bout de ce que je commence. Quand je livre un outil, j'accompagne l'équipe jusqu'à ce qu'elle s'en serve sans moi.</p>
+<p>Mes travers, je les connais. Je suis exigeante, parfois trop : il m'arrive de peaufiner ce qui est déjà suffisant. J'ai besoin de comprendre le pourquoi d'un changement avant de m'y mettre. Et en réunion, je ne parle pas en premier : je réfléchis avant de donner mon avis. Mon silence n'est pas un manque d'intérêt.</p>
 </div>
 
-<p class="humain__source">D'après mon profil Insights Discovery, test réalisé le 16 mai 2025.</p>
+<p class="humain__source">Ce portrait s'appuie sur mon profil Insights Discovery, test réalisé le 16 mai 2025.</p>
