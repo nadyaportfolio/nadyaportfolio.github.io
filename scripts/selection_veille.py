@@ -160,12 +160,21 @@ requete = urllib.request.Request(
         "temperature": 0.2,
     }).encode("utf-8"),
     headers={
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
         "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
     },
+    method="POST",
 )
 with urllib.request.urlopen(requete, timeout=120) as reponse:
-    resultat = json.loads(reponse.read().decode("utf-8"))
+    corps = reponse.read().decode("utf-8")
+    print("Statut de la réponse :", reponse.status)
+
+if corps.strip() == "":
+    print("Le modèle n'a rien renvoyé : la sélection précédente reste affichée.")
+    raise SystemExit(1)
+resultat = json.loads(corps)
 
 texte = resultat["choices"][0]["message"]["content"]
 print("Réponse du modèle :", texte)
