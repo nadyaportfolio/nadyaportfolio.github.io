@@ -38,9 +38,12 @@ classes: wide
 
 ## Qui je suis au travail
 
-<div class="bloc-texte humain-texte">
-<p>Je pars de la question du terrain, je vérifie un chiffre avant de le montrer, et je vais au bout de ce que je commence. Dans une équipe, je suis plutôt celle qui garde son calme et sur qui on peut compter. Quand je livre un outil, j'accompagne jusqu'à ce qu'il serve.</p>
-<p>Mon travers : je suis exigeante, parfois trop. Et en réunion, je réfléchis avant de parler. Mon silence n'est pas un manque d'intérêt.</p>
-</div>
-
-<p class="humain__source">Ce portrait s'appuie sur mon profil Insights Discovery, test réalisé le 16 mai 2025.</p>
+<p class="b-intro">On vient me voir pour…</p>
+<ul class="b-list">
+<li>coordonner, même quand ce n'est pas mon titre</li>
+<li>un chiffre qu'on peut croire</li>
+<li>un engagement tenu jusqu'au bout</li>
+<li>être accompagné jusqu'à ce que l'outil serve</li>
+</ul>
+<p class="b-work"><strong>Ce que je travaille :</strong> me mettre en avant. En réunion, je réfléchis avant de parler : mon silence n'est pas un manque d'intérêt.</p>
+<p class="humain__source">D'après mon profil Insights Discovery (Coordinatrice / Supportrice), test réalisé le 16 mai 2025.</p>
