@@ -1,1 +1,12 @@
+<!-- Adresse secrète : ouvrir le site avec ?moi à la fin de l'adresse
+     pour que mes propres visites ne soient plus comptées par Umami
+     sur ce navigateur (à refaire après avoir effacé les données du site). -->
+<script>
+  var parametres = new URLSearchParams(window.location.search);
+  if (parametres.has("moi")) {
+    try {
+      localStorage.setItem("umami.disabled", "1");
+    } catch (erreur) {}
+  }
+</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2dce3514-02f3-40db-8a97-c99efce8b1ce"></script>
