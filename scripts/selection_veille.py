@@ -158,6 +158,7 @@ requete = urllib.request.Request(
         "model": MODELE,
         "messages": [{"role": "user", "content": consigne}],
         "temperature": 0.2,
+        "stream": False,
     }).encode("utf-8"),
     headers={
         "Accept": "application/vnd.github+json",
@@ -174,6 +175,7 @@ with urllib.request.urlopen(requete, timeout=120) as reponse:
 if corps.strip() == "":
     print("Le modèle n'a rien renvoyé : la sélection précédente reste affichée.")
     raise SystemExit(1)
+print("Début de la réponse :", corps[:300])
 resultat = json.loads(corps)
 
 texte = resultat["choices"][0]["message"]["content"]
