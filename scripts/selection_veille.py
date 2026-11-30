@@ -4,7 +4,7 @@
 # 1. Choisit le thème de la semaine (les 3 thèmes tournent).
 # 2. Lit les flux RSS des sources retenues pour ce thème.
 # 3. Garde les articles publiés ces 8 derniers jours.
-# 4. Demande à un modèle d'IA (GitHub Models) de choisir le meilleur article
+# 4. Demande à Gemini (Google) de choisir le meilleur article
 #    selon mes critères de veille et d'écrire un résumé en une phrase.
 # 5. Écrit le résultat dans _data/veille_selection.json, lu par la page Veille.
 
@@ -26,6 +26,7 @@ THEMES = [
         "flux": [
             {"source": "ActuIA", "url": "https://www.actuia.com/feed/"},
             {"source": "KDnuggets", "url": "https://www.kdnuggets.com/feed"},
+            {"source": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
         ],
     },
     {
@@ -34,7 +35,6 @@ THEMES = [
         "flux": [
             {"source": "AbcSupplyChain", "url": "https://abcsupplychain.com/feed/"},
             {"source": "Supply Chain Magazine", "url": "https://www.supplychainmagazine.fr/feed/"},
-            {"source": "Supply Chain Digest", "url": "https://www.scdigest.com/rssfeeds.xml"},
         ],
     },
     {
@@ -42,14 +42,18 @@ THEMES = [
         "nom": "Industrie du futur",
         "flux": [
             {"source": "L'Usine Digitale", "url": "https://www.usine-digitale.fr/rss"},
+            {"source": "Techniques de l'Ingénieur", "url": "https://www.techniques-ingenieur.fr/actualite/thematique/innovations-sectorielles/feed/"},
+            {"source": "The Robot Report", "url": "https://www.therobotreport.com/feed/"},
         ],
     },
 ]
 
 NB_JOURS = 8
 NB_ARTICLES_MAX = 25
-MODELE = "openai/gpt-4.1"
-URL_MODELE = "https://models.github.ai/inference/chat/completions"
+# "gemini-flash-latest" suit toujours la dernière version de Gemini Flash :
+# le script ne casse pas quand Google retire un ancien modèle.
+MODELE = "gemini-flash-latest"
+URL_MODELE = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 FICHIER_SORTIE = "_data/veille_selection.json"
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
@@ -121,6 +125,11 @@ if theme_choisi is None:
 
 # ---------- 4. Choix par l'IA ----------
 
+cle = os.environ.get("GEMINI_API_KEY", "")
+if cle == "":
+    print("Clé Gemini absente : ajouter le secret GEMINI_API_KEY dans le dépôt.")
+    raise SystemExit(1)
+
 liste = ""
 for i, article in enumerate(articles):
     liste += f"[{i}] {article['source']} | {article['titre']}\n{article['extrait']}\n\n"
@@ -141,6 +150,9 @@ Critères, par ordre d'importance :
 4. Pas d'actualité éphémère : écarter levées de fonds, nominations, résultats
    financiers, plans sociaux, polémiques et sujets politiques.
 5. Accessibilité : préférer un article lisible sans abonnement.
+6. Signal faible : à qualité égale, préférer une technologie ou une pratique
+   émergente (première application industrielle, résultat de recherche, nouvel
+   outil) à une actualité déjà largement reprise.
 
 Résumé : une seule phrase en français, 25 mots maximum, qui dit ce que le lecteur
 apprend. Ton factuel et précis. Interdits : point d'exclamation, question,
@@ -161,10 +173,8 @@ requete = urllib.request.Request(
         "stream": False,
     }).encode("utf-8"),
     headers={
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+        "Authorization": "Bearer " + cle,
     },
     method="POST",
 )
@@ -175,7 +185,6 @@ with urllib.request.urlopen(requete, timeout=120) as reponse:
 if corps.strip() == "":
     print("Le modèle n'a rien renvoyé : la sélection précédente reste affichée.")
     raise SystemExit(1)
-print("Début de la réponse :", corps[:300])
 resultat = json.loads(corps)
 
 texte = resultat["choices"][0]["message"]["content"]
