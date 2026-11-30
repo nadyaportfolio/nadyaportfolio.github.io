@@ -5,6 +5,8 @@ layout: single
 author_profile: true
 ---
 
+Pour un poste ou un échange, écrivez-moi.
+
 <form action="https://formspree.io/f/mnpdbvkw" method="POST">
   <label for="email">Votre e-mail</label>
   <input type="email" id="email" name="email" required>
