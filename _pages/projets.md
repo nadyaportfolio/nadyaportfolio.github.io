@@ -42,7 +42,7 @@ projets_excel:
     url: "https://github.com/nadyaportfolio/excel-trajets-livraison-co2"
     btn_label: "Voir le projet →"
     btn_class: "btn--primary"
-  - image_path: /assets/images/p7-drp.png
+  - image_path: /assets/images/excel_drp.png
     alt: "Aperçu de l'outil de simulation des commandes"
     title: "Outil de simulation des commandes (DRP)"
     excerpt: "Limiter les ruptures et les surstocks en boutique."
@@ -50,9 +50,9 @@ projets_excel:
     btn_label: "Voir le projet →"
     btn_class: "btn--primary"
 projets_python:
-  - image_path: /assets/images/p6-caviste.png
+  - image_path: /assets/images/caviste.png
     alt: "Aperçu du projet caviste"
-    title: "Nettoyage et analyse des stocks d'un caviste"
+    title: "Nettoyage et analyse des stocks d'un caviste en ligne"
     excerpt: "Fiabiliser 3 exports et analyser stock, ventes et marges."
     url: "https://github.com/nadyaportfolio/python-nettoyage-stocks-boutique"
     btn_label: "Voir le projet →"
