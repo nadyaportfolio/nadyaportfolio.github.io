@@ -33,10 +33,8 @@
 }
 
 /* ===== SIDEBAR ===== */
-/* Seule la photo reste : nom, titre, ville et liens masqués
-   (LinkedIn et GitHub restent dans le pied de page) */
-.author__content,
-.author__urls-wrapper {
+/* Nom masqué sous la photo (il est déjà dans l'en-tête) */
+.author__name {
   display: none !important;
 }
 .author__avatar img {
