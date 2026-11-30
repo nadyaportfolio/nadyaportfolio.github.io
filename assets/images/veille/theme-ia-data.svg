@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="IA et data">
+  <rect width="1200" height="675" fill="#1B2E4B"/>
+  <g stroke="#2C4466" stroke-width="1">
+    <path d="M140 140H1060M140 240H1060M140 340H1060M140 440H1060M140 540H1060"/>
+  </g>
+  <path d="M140 540H1060M140 120V540" stroke="#5F7A9E" stroke-width="2" fill="none"/>
+  <g fill="#2F4B72">
+    <rect x="190" y="420" width="46" height="120"/>
+    <rect x="290" y="380" width="46" height="160"/>
+    <rect x="390" y="440" width="46" height="100"/>
+    <rect x="490" y="340" width="46" height="200"/>
+    <rect x="590" y="360" width="46" height="180"/>
+    <rect x="690" y="300" width="46" height="240"/>
+  </g>
+  <path d="M213 410 L313 370 L413 425 L513 330 L613 345 L713 290" stroke="#C9D4E3" stroke-width="3" fill="none"/>
+  <path d="M713 290 L813 262 L913 218 L1013 196" stroke="#B8872A" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+  <path d="M713 290 L813 236 L913 180 L1013 150 L1013 242 L913 256 L813 288 Z" fill="#B8872A" opacity="0.14"/>
+  <g fill="#1B2E4B" stroke="#C9D4E3" stroke-width="3">
+    <circle cx="213" cy="410" r="7"/><circle cx="313" cy="370" r="7"/><circle cx="413" cy="425" r="7"/>
+    <circle cx="513" cy="330" r="7"/><circle cx="613" cy="345" r="7"/><circle cx="713" cy="290" r="7"/>
+  </g>
+  <g fill="#1B2E4B" stroke="#B8872A" stroke-width="3">
+    <circle cx="813" cy="262" r="7"/><circle cx="913" cy="218" r="7"/><circle cx="1013" cy="196" r="7"/>
+  </g>
+</svg>

@@ -3,5 +3,7 @@ main:
     url: /
   - title: "Projets"
     url: /projets/
+  - title: "Veille"
+    url: /veille/
   - title: "Contact"
     url: /contact/

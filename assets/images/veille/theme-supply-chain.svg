@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Supply chain">
+  <rect width="1200" height="675" fill="#1B2E4B"/>
+  <g stroke="#5F7A9E" stroke-width="3" fill="none">
+    <path d="M260 337 C400 337 420 210 560 210"/>
+    <path d="M260 337 C400 337 420 465 560 465"/>
+    <path d="M640 210 C760 210 780 140 900 140"/>
+    <path d="M640 210 C760 210 780 280 900 280"/>
+    <path d="M640 465 C760 465 780 535 900 535"/>
+  </g>
+  <path d="M640 465 C760 465 780 395 900 395" stroke="#B8872A" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+  <path d="M260 337 C400 337 420 465 560 465" stroke="#B8872A" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+  <g fill="#1B2E4B" stroke="#C9D4E3" stroke-width="3">
+    <path d="M150 390 V300 L190 280 V300 L230 280 V300 L270 280 V390 Z"/>
+    <rect x="560" y="175" width="80" height="70" rx="4"/>
+    <rect x="560" y="430" width="80" height="70" rx="4"/>
+    <circle cx="930" cy="140" r="28"/>
+    <circle cx="930" cy="280" r="28"/>
+    <circle cx="930" cy="535" r="28"/>
+  </g>
+  <path d="M560 200 H640 M560 455 H640" stroke="#C9D4E3" stroke-width="3"/>
+  <circle cx="930" cy="395" r="28" fill="#1B2E4B" stroke="#B8872A" stroke-width="3"/>
+  <path d="M880 382 L900 395 L880 408" stroke="#B8872A" stroke-width="3" fill="none"/>
+  <g fill="#2F4B72"><rect x="1000" y="128" width="90" height="24" rx="3"/><rect x="1000" y="268" width="60" height="24" rx="3"/><rect x="1000" y="523" width="75" height="24" rx="3"/></g>
+  <rect x="1000" y="383" width="110" height="24" rx="3" fill="#B8872A" opacity="0.5"/>
+</svg>
