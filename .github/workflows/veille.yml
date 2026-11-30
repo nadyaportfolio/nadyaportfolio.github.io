@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write   # enregistrer la sélection dans le dépôt
-  models: read      # utiliser l'IA de GitHub (GitHub Models)
   pages: write      # republier le site
 
 jobs:
@@ -26,7 +25,7 @@ jobs:
       - name: Choisir l'article de la semaine
         run: python scripts/selection_veille.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Enregistrer la sélection
         run: |
