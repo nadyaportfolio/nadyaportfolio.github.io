@@ -505,60 +505,77 @@
 
 /* ===== À PROPOS : ma façon de travailler ===== */
 .humain {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1em;
-  margin: 1em 0 0.6em;
-}
-@media (max-width: 900px) {
-  .humain {
-    grid-template-columns: 1fr;
-  }
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1em;
+  margin:1em 0 .6em
 }
 .humain__bloc {
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--navy);
-  border-radius: 6px;
-  padding: 1.1em 1.2em 0.4em;
-  background: #fff;
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:1.2em 1.3em .5em;
+  background:#fff
+}
+.humain__forces {
+  border-top:3px solid var(--navy)
 }
 .humain__vigilance {
-  border-top-color: var(--gold);
+  border-top:3px solid var(--gold);
+  background:#fcfaf6
 }
 .page__content .humain__bloc h3 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--navy);
-  margin: 0 0 0.8em;
+  display:flex;
+  align-items:center;
+  gap:.5em;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin:0 0 1em
 }
 .page__content .humain__vigilance h3 {
-  color: var(--gold);
+  color:var(--gold)
 }
 .humain__bloc ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  list-style:none;
+  margin:0;
+  padding:0
 }
 .page__content .humain__bloc li {
-  margin: 0 0 0.9em;
-  font-size: 0.9rem;
-  line-height: 1.4;
+  position:relative;
+  margin:0 0 1em;
+  padding-left:1.1em;
+  font-size:.88rem;
+  line-height:1.45
+}
+.page__content .humain__bloc li::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:.55em;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--navy)
+}
+.page__content .humain__vigilance li::before {
+  background:var(--gold)
 }
 .humain__bloc li strong {
-  display: block;
-  color: var(--navy);
+  display:block;
+  color:var(--navy);
+  font-weight:700
 }
 .humain__bloc li span {
-  display: block;
-  color: var(--grey);
-  font-size: 0.85rem;
-  margin-top: 0.15em;
+  display:block;
+  color:var(--grey);
+  font-size:.83rem;
+  margin-top:.2em
 }
 .page__content .humain__source {
-  font-size: 0.75rem;
-  color: var(--grey);
-  font-style: italic;
-  margin: 0 0 2em;
+  font-size:.72rem;
+  color:var(--grey);
+  font-style:italic;
+  margin:.2em 0 2em
 }
