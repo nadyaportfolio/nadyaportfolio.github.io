@@ -150,7 +150,7 @@ Critères, par ordre d'importance :
 4. Pas d'actualité éphémère : écarter levées de fonds, nominations, résultats
    financiers, plans sociaux, polémiques et sujets politiques.
 5. Accessibilité : préférer un article lisible sans abonnement.
-6. Signal faible : à qualité égale, préférer une technologie ou une pratique
+6. Tendance émergente : à qualité égale, préférer une technologie ou une pratique
    émergente (première application industrielle, résultat de recherche, nouvel
    outil) à une actualité déjà largement reprise.
 

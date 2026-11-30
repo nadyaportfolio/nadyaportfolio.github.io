@@ -314,7 +314,7 @@
 }
 
 /* ===== PAGE VEILLE ===== */
-.veille-intro {
+.page__content .veille-intro {
   font-size: 0.95rem;
   color: var(--grey);
   max-width: 760px;
@@ -346,7 +346,7 @@
   display: flex;
   flex-direction: column;
 }
-.selection__theme {
+.selection .selection__theme {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -366,17 +366,17 @@
 .selection__titre a:hover {
   text-decoration: underline;
 }
-.selection__source {
+.selection .selection__source {
   font-size: 0.8rem;
   color: var(--grey);
   margin: 0 0 1em;
 }
-.selection__resume {
+.selection .selection__resume {
   font-size: 0.95rem;
   color: #333;
   margin: 0 0 1.2em;
 }
-.selection__lien {
+.selection .selection__lien {
   margin: auto 0 0;
 }
 .selection__lien a {
@@ -399,8 +399,8 @@
   color: var(--navy);
   font-weight: 600;
 }
-.selection__methode p,
-.selection__methode li {
+.page__content .selection__methode p,
+.page__content .selection__methode li {
   font-size: 0.85rem;
 }
 @media (max-width: 800px) {
@@ -420,7 +420,13 @@
     grid-template-columns: 1fr;
   }
 }
+/* cartes de même hauteur, phrases alignées en dessous */
+.source {
+  display: flex;
+  flex-direction: column;
+}
 .source__carte {
+  flex: 1;
   border: 1px solid var(--border);
   border-top: 3px solid var(--navy);
   border-radius: 6px;
@@ -454,7 +460,7 @@
   margin: 0;
   padding: 0;
 }
-.source__corps li {
+.source__corps ul li {
   margin: 0 0 0.7em;
   font-size: 0.9rem;
 }
@@ -472,12 +478,12 @@
   font-size: 0.8rem;
   color: var(--grey);
 }
-.source__demarche {
+.sources .source__demarche {
   font-size: 0.85rem;
   color: var(--grey);
   margin: 0.7em 0.2em 0;
 }
-.source__sous-titre {
+.source__corps .source__sous-titre {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
