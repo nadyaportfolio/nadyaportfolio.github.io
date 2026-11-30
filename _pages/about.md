@@ -36,11 +36,11 @@ classes: wide
   </div>
 </div>
 
-## Ma façon de travailler
+## Qui je suis au travail
 
 <div class="bloc-texte humain-texte">
-<p>Au travail, je pars toujours de la question du terrain : qui va utiliser le résultat, et pour décider quoi ? Je vérifie un chiffre avant de le montrer. Je n'ai qu'une parole, et je vais au bout de ce que je commence. Quand je livre un outil, j'accompagne l'équipe jusqu'à ce qu'elle s'en serve sans moi.</p>
-<p>Mes travers, je les connais. Je suis exigeante, parfois trop : il m'arrive de peaufiner ce qui est déjà suffisant. J'ai besoin de comprendre le pourquoi d'un changement avant de m'y mettre. Et en réunion, je ne parle pas en premier : je réfléchis avant de donner mon avis. Mon silence n'est pas un manque d'intérêt.</p>
+<p>Je pars de la question du terrain, je vérifie un chiffre avant de le montrer, et je vais au bout de ce que je commence. Dans une équipe, je suis plutôt celle qui garde son calme et sur qui on peut compter. Quand je livre un outil, j'accompagne jusqu'à ce qu'il serve.</p>
+<p>Mon travers : je suis exigeante, parfois trop. Et en réunion, je réfléchis avant de parler. Mon silence n'est pas un manque d'intérêt.</p>
 </div>
 
 <p class="humain__source">Ce portrait s'appuie sur mon profil Insights Discovery, test réalisé le 16 mai 2025.</p>
