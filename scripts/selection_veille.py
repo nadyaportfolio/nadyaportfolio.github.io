@@ -26,7 +26,8 @@ THEMES = [
         "flux": [
             {"source": "ActuIA", "url": "https://www.actuia.com/feed/"},
             {"source": "KDnuggets", "url": "https://www.kdnuggets.com/feed"},
-            {"source": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
+            {"source": "MIT Technology Review", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"},
+            {"source": "The Conversation", "url": "https://theconversation.com/fr/articles.atom"},
         ],
     },
     {
@@ -35,6 +36,7 @@ THEMES = [
         "flux": [
             {"source": "AbcSupplyChain", "url": "https://abcsupplychain.com/feed/"},
             {"source": "Supply Chain Magazine", "url": "https://www.supplychainmagazine.fr/feed/"},
+            {"source": "MIT Sloan Management Review", "url": "https://sloanreview.mit.edu/feed/"},
         ],
     },
     {
@@ -43,7 +45,8 @@ THEMES = [
         "flux": [
             {"source": "L'Usine Digitale", "url": "https://www.usine-digitale.fr/rss"},
             {"source": "Techniques de l'Ingénieur", "url": "https://www.techniques-ingenieur.fr/actualite/thematique/innovations-sectorielles/feed/"},
-            {"source": "The Robot Report", "url": "https://www.therobotreport.com/feed/"},
+            {"source": "Polytechnique Insights", "url": "https://www.polytechnique-insights.com/feed/"},
+            {"source": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss"},
         ],
     },
 ]
@@ -142,17 +145,17 @@ managers supply chain ou data dans l'industrie.
 Thème de la semaine : {theme_choisi['nom']}
 
 Critères, par ordre d'importance :
-1. Pertinence métier : lien direct avec l'analyse de données en supply chain ou en industrie.
-2. Utilité concrète : cas réel, retour d'expérience, méthode ou chiffres. Un manager
-   doit pouvoir en tirer une idée applicable.
-3. Fiabilité : information vérifiable. Écarter les contenus sponsorisés, communiqués
-   commerciaux, annonces de produit.
-4. Pas d'actualité éphémère : écarter levées de fonds, nominations, résultats
-   financiers, plans sociaux, polémiques et sujets politiques.
-5. Accessibilité : préférer un article lisible sans abonnement.
-6. Tendance émergente : à qualité égale, préférer une technologie ou une pratique
-   émergente (première application industrielle, résultat de recherche, nouvel
-   outil) à une actualité déjà largement reprise.
+1. Pertinence métier : lien avec l'analyse de données en supply chain ou en industrie.
+2. Tendance émergente : une technologie ou une pratique qui comptera dans les
+   années à venir et qui n'est pas encore généralisée. L'article doit donner
+   envie d'en savoir plus.
+3. Exemple concret : expérimentation, cas réel ou résultat de recherche.
+   Écarter les rapports purement chiffrés, les classements et les sondages.
+4. Fiabilité : écarter les contenus sponsorisés, communiqués commerciaux,
+   annonces de produit.
+5. Durée de vie : écarter levées de fonds, nominations, résultats financiers,
+   plans sociaux, polémiques et sujets politiques.
+6. Accessibilité : préférer un article lisible sans abonnement.
 
 Résumé : une seule phrase en français, 25 mots maximum, qui dit ce que le lecteur
 apprend. Ton factuel et précis. Interdits : point d'exclamation, question,
