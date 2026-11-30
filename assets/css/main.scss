@@ -410,23 +410,28 @@
 }
 
 /* Mes sources : 3 cartes */
+/* 2 rangées communes aux 3 colonnes : les cartes, puis les phrases.
+   Les 3 cartes ont la même hauteur et finissent au même niveau. */
 .sources {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4em;
+  column-gap: 1.4em;
+  row-gap: 0;
+}
+.source {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
 }
 @media (max-width: 900px) {
   .sources {
     grid-template-columns: 1fr;
   }
-}
-/* cartes de même hauteur, phrases alignées en dessous */
-.source {
-  display: flex;
-  flex-direction: column;
+  .source {
+    margin-bottom: 1.4em;
+  }
 }
 .source__carte {
-  flex: 1;
   border: 1px solid var(--border);
   border-top: 3px solid var(--navy);
   border-radius: 6px;
