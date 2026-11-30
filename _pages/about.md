@@ -7,7 +7,7 @@ classes: wide
 ---
 
 <div class="bloc-texte">
-  <p>J'ai passé 20 ans en approvisionnement dans l'aéronautique, la défense, l'industrie et le médical. En 2026, j'ai suivi la formation Supply Chain Data Analyst d'OpenClassrooms. Aujourd'hui, j'analyse les données des flux que je pilotais : stocks, commandes, transport, production.</p>
+  <p>J'ai passé 20 ans en supply chain (approvisionnement, achats, production) dans l'aéronautique, la défense, l'industrie et le médical. En 2026, j'ai suivi la formation Supply Chain Data Analyst d'OpenClassrooms. Aujourd'hui, j'analyse les données des flux que je pilotais : stocks, commandes, achats, production.</p>
 </div>
 
 <div class="bloc-texte encadre">
