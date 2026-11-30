@@ -33,6 +33,12 @@
 }
 
 /* ===== SIDEBAR ===== */
+/* Seule la photo reste : nom, titre, ville et liens masqués
+   (LinkedIn et GitHub restent dans le pied de page) */
+.author__content,
+.author__urls-wrapper {
+  display: none !important;
+}
 .author__avatar img {
   border: 3px solid var(--navy);
   border-radius: 50%;
