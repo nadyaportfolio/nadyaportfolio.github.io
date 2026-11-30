@@ -29,12 +29,12 @@ classes: wide veille
 <summary>Comment cet article est choisi</summary>
 <p>Chaque lundi, un script GitHub lit les flux RSS de mes sources sur le thème de la semaine (les trois thèmes alternent). Gemini, le modèle d'IA de Google, compare les articles des 8 derniers jours et retient celui qui répond le mieux à six critères :</p>
 <ol>
-<li><strong>Pertinence métier</strong> : lien direct avec l'analyse de données en supply chain ou en industrie.</li>
-<li><strong>Utilité concrète</strong> : cas réel, méthode ou chiffres qu'un manager peut appliquer.</li>
-<li><strong>Fiabilité</strong> : pas de contenu sponsorisé ni d'annonce commerciale.</li>
+<li><strong>Pertinence métier</strong> : lien avec la data en supply chain ou en industrie.</li>
+<li><strong>Tendance émergente</strong> : une technologie ou une pratique qui comptera dans les années à venir et qui n'est pas encore généralisée.</li>
+<li><strong>Exemple concret</strong> : une expérimentation, un cas réel ou un résultat de recherche, plutôt qu'un rapport chiffré.</li>
+<li><strong>Fiabilité</strong> : source neutre, pas de contenu sponsorisé ni d'annonce commerciale.</li>
 <li><strong>Durée de vie</strong> : pas de levée de fonds, nomination ou polémique.</li>
 <li><strong>Accessibilité</strong> : lisible sans abonnement de préférence.</li>
-<li><strong>Tendance émergente</strong> : à qualité égale, une technologie nouvelle passe avant une actualité déjà reprise partout.</li>
 </ol>
 <p>Le code est public : <a href="https://github.com/nadyaportfolio/nadyaportfolio.github.io/blob/master/scripts/selection_veille.py" target="_blank" rel="noopener">voir le script</a>.</p>
 </details></div>
@@ -55,12 +55,12 @@ classes: wide veille
 </ul>
 <p class="source__sous-titre">Tendances émergentes</p>
 <ul>
-<li><a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Technology Radar</a><span>Outils à évaluer, deux fois par an</span></li>
-<li><a href="https://huggingface.co/blog" target="_blank" rel="noopener">Hugging Face</a><span>Nouveaux modèles et outils open source</span></li>
+<li><a href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener">MIT Technology Review</a><span>Où va l'IA, par la revue du MIT</span></li>
+<li><a href="https://theconversation.com/fr" target="_blank" rel="noopener">The Conversation</a><span>Articles de chercheurs, en français</span></li>
 </ul>
 </div>
 </div>
-<p class="source__demarche">Un média français pour l'actualité, un blog pour les méthodes, une chaîne pour SQL et Excel. Le radar Thoughtworks et Hugging Face montrent les outils avant qu'ils se diffusent.</p>
+<p class="source__demarche">Un média français pour l'actualité, un blog pour les méthodes, une chaîne pour SQL et Excel. MIT Technology Review et les chercheurs de The Conversation pour voir où va l'IA.</p>
 </div>
 <div class="source">
 <div class="source__carte">
@@ -75,11 +75,11 @@ classes: wide veille
 <p class="source__sous-titre">Tendances émergentes</p>
 <ul>
 <li><a href="https://ctl.mit.edu/news" target="_blank" rel="noopener">MIT CTL</a><span>Recherche appliquée : stocks, IA, résilience</span></li>
-<li><a href="https://www.dhl.com/logistics-trend-radar" target="_blank" rel="noopener">DHL Logistics Trend Radar</a><span>Tendances classées par impact et délai d'adoption</span></li>
+<li><a href="https://sloanreview.mit.edu/topic/operations/" target="_blank" rel="noopener">MIT Sloan Management Review</a><span>Nouvelles pratiques : prévision, automatisation</span></li>
 </ul>
 </div>
 </div>
-<p class="source__demarche">Deux références françaises et une source internationale, complétées par les avis d'experts sur LinkedIn. Le MIT et le radar DHL repèrent ce qui arrive dans 3 à 5 ans.</p>
+<p class="source__demarche">Deux références françaises et une source internationale, complétées par les avis d'experts sur LinkedIn. Le MIT pour les pratiques qui sortent de la recherche.</p>
 </div>
 <div class="source">
 <div class="source__carte">
@@ -93,11 +93,11 @@ classes: wide veille
 </ul>
 <p class="source__sous-titre">Tendances émergentes</p>
 <ul>
-<li><a href="https://initiatives.weforum.org/global-lighthouse-network/home" target="_blank" rel="noopener">Global Lighthouse Network</a><span>Les usines les plus avancées et leurs cas d'usage</span></li>
-<li><a href="https://www.therobotreport.com/" target="_blank" rel="noopener">The Robot Report</a><span>Robotique industrielle et d'entrepôt</span></li>
+<li><a href="https://www.polytechnique-insights.com/" target="_blank" rel="noopener">Polytechnique Insights</a><span>Revue des chercheurs de l'Institut Polytechnique de Paris</span></li>
+<li><a href="https://spectrum.ieee.org/" target="_blank" rel="noopener">IEEE Spectrum</a><span>Revue de l'association mondiale des ingénieurs</span></li>
 </ul>
 </div>
 </div>
-<p class="source__demarche">L'Usine Digitale plutôt que le flux général de L'Usine Nouvelle : moins de volume, plus ciblé data. Le réseau Lighthouse montre ce que font déjà les usines les plus avancées.</p>
+<p class="source__demarche">L'Usine Digitale plutôt que le flux général de L'Usine Nouvelle : moins de volume, plus ciblé data. Polytechnique Insights et IEEE Spectrum pour les technologies encore en laboratoire.</p>
 </div>
 </div>
