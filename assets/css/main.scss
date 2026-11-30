@@ -190,6 +190,43 @@
   padding-top: 0.75em;
 }
 
+/* ===== Power BI et SQL sur la même ligne ===== */
+/* 1 colonne pour Power BI (1 projet), 2 colonnes pour SQL (2 projets) */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.4em;
+  margin-top: 2.5em;
+}
+.projets .page__content .duo h2 {
+  margin-top: 0;
+}
+/* même hauteur de texte d'intro pour que les cartes démarrent au même niveau */
+.projets .page__content .duo h2 + p {
+  min-height: 3em;
+}
+.page__content .duo__powerbi .feature__wrapper {
+  grid-template-columns: 1fr !important;
+}
+.page__content .duo__sql .feature__wrapper {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+/* écran moyen : Power BI au-dessus, SQL en dessous */
+@media (max-width: 1024px) {
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .projets .page__content .duo h2 + p {
+    min-height: 0;
+  }
+}
+/* téléphone : une carte par ligne */
+@media (max-width: 640px) {
+  .page__content .duo__sql .feature__wrapper {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* ===== LIEN "Voir le projet" ===== */
 .feature__item .btn--primary {
   background: none;
