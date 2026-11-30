@@ -1,0 +1,192 @@
+# Sélection de veille de la semaine
+# ---------------------------------
+# Lancé chaque lundi par GitHub Actions (.github/workflows/veille.yml).
+# 1. Choisit le thème de la semaine (les 3 thèmes tournent).
+# 2. Lit les flux RSS des sources retenues pour ce thème.
+# 3. Garde les articles publiés ces 8 derniers jours.
+# 4. Demande à un modèle d'IA (GitHub Models) de choisir le meilleur article
+#    selon mes critères de veille et d'écrire un résumé en une phrase.
+# 5. Écrit le résultat dans _data/veille_selection.json, lu par la page Veille.
+
+import datetime
+import json
+import os
+import re
+import urllib.request
+
+import feedparser
+
+
+# ---------- Sources retenues (voir ma grille de veille) ----------
+
+THEMES = [
+    {
+        "code": "ia-data",
+        "nom": "IA et data",
+        "flux": [
+            {"source": "ActuIA", "url": "https://www.actuia.com/feed/"},
+            {"source": "KDnuggets", "url": "https://www.kdnuggets.com/feed"},
+        ],
+    },
+    {
+        "code": "supply-chain",
+        "nom": "Supply chain",
+        "flux": [
+            {"source": "AbcSupplyChain", "url": "https://abcsupplychain.com/feed/"},
+            {"source": "Supply Chain Magazine", "url": "https://www.supplychainmagazine.fr/feed/"},
+            {"source": "Supply Chain Digest", "url": "https://www.scdigest.com/rssfeeds.xml"},
+        ],
+    },
+    {
+        "code": "industrie-futur",
+        "nom": "Industrie du futur",
+        "flux": [
+            {"source": "L'Usine Digitale", "url": "https://www.usine-digitale.fr/rss"},
+        ],
+    },
+]
+
+NB_JOURS = 8
+NB_ARTICLES_MAX = 25
+MODELE = "openai/gpt-4.1"
+URL_MODELE = "https://models.github.ai/inference/chat/completions"
+FICHIER_SORTIE = "_data/veille_selection.json"
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+        "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+# ---------- 1. Thème de la semaine ----------
+
+aujourd_hui = datetime.date.today()
+numero_semaine = aujourd_hui.isocalendar()[1]
+position = numero_semaine % len(THEMES)
+
+# Ordre d'essai : le thème de la semaine, puis les autres si aucun article.
+ordre_themes = []
+for i in range(len(THEMES)):
+    ordre_themes.append(THEMES[(position + i) % len(THEMES)])
+
+
+# ---------- 2 et 3. Lecture des flux ----------
+
+def nettoyer_texte(texte):
+    texte = re.sub(r"<[^>]+>", " ", texte)
+    texte = re.sub(r"\s+", " ", texte)
+    return texte.strip()
+
+
+def date_de(article):
+    return article["date"]
+
+
+def lire_articles(theme):
+    limite = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=NB_JOURS)
+    articles = []
+    for flux in theme["flux"]:
+        lecture = feedparser.parse(flux["url"], agent="Mozilla/5.0 (veille portfolio)")
+        print(flux["source"], ":", len(lecture.entries), "articles dans le flux")
+        for entree in lecture.entries:
+            date = entree.get("published_parsed") or entree.get("updated_parsed")
+            if date is None:
+                continue
+            date_article = datetime.datetime(*date[:6], tzinfo=datetime.timezone.utc)
+            if date_article < limite:
+                continue
+            articles.append({
+                "source": flux["source"],
+                "titre": nettoyer_texte(entree.get("title", "")),
+                "url": entree.get("link", ""),
+                "date": date_article,
+                "extrait": nettoyer_texte(entree.get("summary", ""))[:500],
+            })
+    articles.sort(key=date_de, reverse=True)
+    return articles[:NB_ARTICLES_MAX]
+
+
+theme_choisi = None
+articles = []
+for theme in ordre_themes:
+    print("Thème :", theme["nom"])
+    articles = lire_articles(theme)
+    print(len(articles), "articles récents retenus")
+    if len(articles) > 0:
+        theme_choisi = theme
+        break
+
+if theme_choisi is None:
+    print("Aucun article récent : la sélection précédente reste affichée.")
+    raise SystemExit(0)
+
+
+# ---------- 4. Choix par l'IA ----------
+
+liste = ""
+for i, article in enumerate(articles):
+    liste += f"[{i}] {article['source']} | {article['titre']}\n{article['extrait']}\n\n"
+
+consigne = f"""Tu aides Nadya, Supply Chain Data Analyst (20 ans d'approvisionnement dans
+l'aéronautique, la défense, l'industrie et le médical), à choisir l'article de veille
+de la semaine affiché sur son portfolio. Les lecteurs sont des recruteurs et des
+managers supply chain ou data dans l'industrie.
+
+Thème de la semaine : {theme_choisi['nom']}
+
+Critères, par ordre d'importance :
+1. Pertinence métier : lien direct avec l'analyse de données en supply chain ou en industrie.
+2. Utilité concrète : cas réel, retour d'expérience, méthode ou chiffres. Un manager
+   doit pouvoir en tirer une idée applicable.
+3. Fiabilité : information vérifiable. Écarter les contenus sponsorisés, communiqués
+   commerciaux, annonces de produit.
+4. Pas d'actualité éphémère : écarter levées de fonds, nominations, résultats
+   financiers, plans sociaux, polémiques et sujets politiques.
+5. Accessibilité : préférer un article lisible sans abonnement.
+
+Résumé : une seule phrase en français, 25 mots maximum, qui dit ce que le lecteur
+apprend. Ton factuel et précis. Interdits : point d'exclamation, question,
+emoji, et les mots « découvrez », « plongez », « révolution », « incontournable »,
+« clé », « essentiel », « au cœur de », « game changer ».
+
+Réponds uniquement en JSON : {{"numero": <numéro de l'article>, "resume": "<phrase>"}}
+
+Articles :
+{liste}"""
+
+requete = urllib.request.Request(
+    URL_MODELE,
+    data=json.dumps({
+        "model": MODELE,
+        "messages": [{"role": "user", "content": consigne}],
+        "temperature": 0.2,
+    }).encode("utf-8"),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+    },
+)
+with urllib.request.urlopen(requete, timeout=120) as reponse:
+    resultat = json.loads(reponse.read().decode("utf-8"))
+
+texte = resultat["choices"][0]["message"]["content"]
+print("Réponse du modèle :", texte)
+choix = json.loads(re.search(r"\{.*\}", texte, re.DOTALL).group(0))
+article = articles[int(choix["numero"])]
+
+
+# ---------- 5. Écriture du fichier lu par la page ----------
+
+selection = {
+    "date": aujourd_hui.isoformat(),
+    "date_affichee": f"{aujourd_hui.day} {MOIS[aujourd_hui.month - 1]} {aujourd_hui.year}",
+    "theme": theme_choisi["code"],
+    "theme_nom": theme_choisi["nom"],
+    "titre": article["titre"],
+    "url": article["url"],
+    "source": article["source"],
+    "resume": choix["resume"].strip(),
+}
+
+with open(FICHIER_SORTIE, "w", encoding="utf-8") as fichier:
+    json.dump(selection, fichier, ensure_ascii=False, indent=2)
+
+print("Sélection enregistrée :", selection["titre"])

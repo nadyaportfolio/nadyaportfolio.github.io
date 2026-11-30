@@ -1,0 +1,47 @@
+name: Sélection de veille
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi à 5h17 UTC (6h17 à Paris en hiver)
+  workflow_dispatch:         # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write   # enregistrer la sélection dans le dépôt
+  models: read      # utiliser l'IA de GitHub (GitHub Models)
+  pages: write      # republier le site
+
+jobs:
+  selection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer la lecture des flux RSS
+        run: pip install feedparser
+
+      - name: Choisir l'article de la semaine
+        run: python scripts/selection_veille.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enregistrer la sélection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/veille_selection.json
+          if git diff --cached --quiet; then
+            echo "Pas de nouvelle sélection."
+          else
+            git commit -m "Veille : sélection du $(date +%d/%m/%Y)"
+            git push
+          fi
+
+      - name: Republier le site
+        continue-on-error: true
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
