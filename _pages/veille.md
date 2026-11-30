@@ -34,7 +34,7 @@ classes: wide veille
 <li><strong>Fiabilité</strong> : pas de contenu sponsorisé ni d'annonce commerciale.</li>
 <li><strong>Durée de vie</strong> : pas de levée de fonds, nomination ou polémique.</li>
 <li><strong>Accessibilité</strong> : lisible sans abonnement de préférence.</li>
-<li><strong>Signal faible</strong> : à qualité égale, une technologie émergente passe avant une actualité déjà reprise partout.</li>
+<li><strong>Tendance émergente</strong> : à qualité égale, une technologie nouvelle passe avant une actualité déjà reprise partout.</li>
 </ol>
 <p>Le code est public : <a href="https://github.com/nadyaportfolio/nadyaportfolio.github.io/blob/master/scripts/selection_veille.py" target="_blank" rel="noopener">voir le script</a>.</p>
 </details></div>
@@ -53,7 +53,7 @@ classes: wide veille
 <li><a href="https://www.kdnuggets.com/" target="_blank" rel="noopener">KDnuggets</a><span>Méthodes et comparatifs d'outils data</span></li>
 <li><a href="https://www.youtube.com/@AlexTheAnalyst" target="_blank" rel="noopener">Alex The Analyst</a><span>SQL, Excel et Power BI en vidéo</span></li>
 </ul>
-<p class="source__sous-titre">Signaux faibles</p>
+<p class="source__sous-titre">Tendances émergentes</p>
 <ul>
 <li><a href="https://www.thoughtworks.com/radar" target="_blank" rel="noopener">Thoughtworks Technology Radar</a><span>Outils à évaluer, deux fois par an</span></li>
 <li><a href="https://huggingface.co/blog" target="_blank" rel="noopener">Hugging Face</a><span>Nouveaux modèles et outils open source</span></li>
@@ -72,7 +72,7 @@ classes: wide veille
 <li><a href="https://www.supplychainmagazine.fr/" target="_blank" rel="noopener">Supply Chain Magazine</a><span>Actualité supply chain en France</span></li>
 <li><a href="https://www.scdigest.com/" target="_blank" rel="noopener">Supply Chain Digest</a><span>Vue internationale, en anglais</span></li>
 </ul>
-<p class="source__sous-titre">Signaux faibles</p>
+<p class="source__sous-titre">Tendances émergentes</p>
 <ul>
 <li><a href="https://ctl.mit.edu/news" target="_blank" rel="noopener">MIT CTL</a><span>Recherche appliquée : stocks, IA, résilience</span></li>
 <li><a href="https://www.dhl.com/logistics-trend-radar" target="_blank" rel="noopener">DHL Logistics Trend Radar</a><span>Tendances classées par impact et délai d'adoption</span></li>
@@ -88,14 +88,16 @@ classes: wide veille
 <h3><i class="fas fa-industry" aria-hidden="true"></i> Industrie du futur</h3>
 <ul>
 <li><a href="https://www.usine-digitale.fr/" target="_blank" rel="noopener">L'Usine Digitale</a><span>Numérique et data dans l'industrie</span></li>
+<li><a href="https://www.techniques-ingenieur.fr/actualite/thematique/innovations-sectorielles/" target="_blank" rel="noopener">Techniques de l'Ingénieur</a><span>Innovations industrielles, en accès libre</span></li>
+<li><a href="https://www.industrie-dufutur.org/" target="_blank" rel="noopener">Alliance Industrie du Futur</a><span>Programme français et sites vitrines</span></li>
 </ul>
-<p class="source__sous-titre">Signaux faibles</p>
+<p class="source__sous-titre">Tendances émergentes</p>
 <ul>
-<li><a href="https://www.techniques-ingenieur.fr/actualite/thematique/innovations-sectorielles/" target="_blank" rel="noopener">Techniques de l'Ingénieur</a><span>Du laboratoire à l'application industrielle</span></li>
+<li><a href="https://initiatives.weforum.org/global-lighthouse-network/home" target="_blank" rel="noopener">Global Lighthouse Network</a><span>Les usines les plus avancées et leurs cas d'usage</span></li>
 <li><a href="https://www.therobotreport.com/" target="_blank" rel="noopener">The Robot Report</a><span>Robotique industrielle et d'entrepôt</span></li>
 </ul>
 </div>
 </div>
-<p class="source__demarche">L'Usine Digitale plutôt que le flux général de L'Usine Nouvelle : moins de volume, plus ciblé data. Techniques de l'Ingénieur et The Robot Report pour les technologies encore en test.</p>
+<p class="source__demarche">L'Usine Digitale plutôt que le flux général de L'Usine Nouvelle : moins de volume, plus ciblé data. Le réseau Lighthouse montre ce que font déjà les usines les plus avancées.</p>
 </div>
 </div>
