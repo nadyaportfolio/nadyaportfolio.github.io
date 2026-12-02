@@ -504,12 +504,20 @@
 }
 
 /* ===== À PROPOS : qui je suis au travail ===== */
-/* texte simple, seules les puces sont dorées pour trancher avec le bleu */
+/* une seule touche dorée : un petit trait au-dessus de l'intro */
 .page__content .b-intro {
   margin: 0 0 0.4em;
 }
+.page__content .b-intro::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 0.8em;
+}
 .page__content .b-list li::marker {
-  color: var(--gold);
+  color: var(--grey);
 }
 .page__content .b-work {
   margin: 0;
