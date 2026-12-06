@@ -31,7 +31,7 @@ projets_ia:
   - image_path: /assets/images/p11-assistant-ia.png
     alt: "Illustration du projet IA : mes règles, l'IA, et la proposition que je valide"
     title: "Détecter les anomalies avant le nettoyage, avec l'IA"
-    excerpt: "Reprendre mon notebook du P6 avec l'IA : tester, comparer, vérifier."
+    excerpt: "Gérer un projet avec l'IA : tester, comparer, vérifier."
     url: "https://github.com/nadyaportfolio/python-projet-ia"
     btn_label: "Voir le projet →"
     btn_class: "btn--primary"
