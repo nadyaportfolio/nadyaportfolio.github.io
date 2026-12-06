@@ -137,8 +137,7 @@ liste = ""
 for i, article in enumerate(articles):
     liste += f"[{i}] {article['source']} | {article['titre']}\n{article['extrait']}\n\n"
 
-consigne = f"""Tu aides Nadya, Supply Chain Data Analyst (20 ans d'approvisionnement dans
-l'aéronautique, la défense, l'industrie et le médical), à choisir l'article de veille
+consigne = f"""Tu aides, à choisir l'article de veille
 de la semaine affiché sur son portfolio. Les lecteurs sont des recruteurs et des
 managers supply chain ou data dans l'industrie.
 
