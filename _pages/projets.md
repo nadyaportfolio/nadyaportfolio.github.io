@@ -71,6 +71,13 @@ projets_python:
     url: "https://github.com/nadyaportfolio/python-ventes-pharmacies"
     btn_label: "Voir le projet →"
     btn_class: "btn--primary"
+  - image_path: /assets/images/p11-assistant-ia.png
+    alt: "Illustration du projet IA : mes règles, l'IA, et la proposition que je valide"
+    title: "Détecter les anomalies avant le nettoyage, avec l'IA"
+    excerpt: "Reprendre mon notebook du P6 avec l'IA : tester, comparer, vérifier."
+    url: "https://github.com/nadyaportfolio/python-projet-ia"
+    btn_label: "Voir le projet →"
+    btn_class: "btn--primary"
 ---
 
 <div class="duo">
@@ -92,6 +99,6 @@ Suivi de stocks d'entrepôt, données transport, outil DRP.
 {% include feature_row id="projets_excel" %}
 
 ## <i class="fab fa-python"></i> Python
-Nettoyage d'exports, saisonnalité, segmentation et prévision des ventes.
+Nettoyage d'exports, saisonnalité, segmentation et prévision des ventes, détection d'anomalies avec l'IA.
 
 {% include feature_row id="projets_python" %}
