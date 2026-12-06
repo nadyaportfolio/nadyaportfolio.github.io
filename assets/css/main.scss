@@ -536,31 +536,3 @@
   margin: 0.8em 0 2em;
 }
 
-/* ===== PAGE PROJETS : menu des sections, toujours visible ===== */
-html {
-  scroll-behavior: smooth;
-}
-.projets-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em 1.6em;
-  background: #fff;
-  padding: 0.8em 0;
-  margin-bottom: 0.5em;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.95rem;
-}
-.projets-nav a {
-  color: var(--navy) !important;
-  font-weight: 600;
-  text-decoration: none;
-}
-.projets-nav a:hover {
-  color: var(--gold) !important;
-}
-.projets .page__content h2 {
-  scroll-margin-top: 4.5em;
-}
