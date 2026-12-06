@@ -37,7 +37,8 @@ projets_top:
   transition: background 0.15s;
 }
 .autre:hover { background: #f5f7fa; }
-.autre__outil { flex: 0 0 6.5em; color: #B8872A; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.autre__outil { flex: 0 0 6.5em; color: #1B2E4B; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.autre__outil i { opacity: 0.75; margin-right: 0.2em; }
 .autre__texte { flex: 1; display: flex; flex-direction: column; }
 .autre__titre { color: #1B2E4B; font-weight: 700; font-size: 1rem; }
 .autre__phrase { color: #5a6270; font-size: 0.85rem; }
