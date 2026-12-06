@@ -98,6 +98,13 @@
   font-size: 1em;
   opacity: 0.75;
 }
+.projets .page__content h2 svg.icone-marque {
+  width: 1em;
+  height: 1em;
+  fill: var(--navy);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
 /* Sous-titre de section (texte descriptif sous h2) */
 .projets .page__content h2 + p {
   color: var(--grey);
