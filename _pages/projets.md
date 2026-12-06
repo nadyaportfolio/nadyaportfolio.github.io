@@ -74,7 +74,7 @@ SQL, Python et Excel : chacun part d'une question de terrain.
 <span class="autre__texte"><span class="autre__titre">Nettoyage et analyse des stocks d'un caviste en ligne</span><span class="autre__phrase">Fiabiliser 3 exports et analyser stock, ventes et marges.</span></span>
 <span class="autre__lien">Voir le projet →</span>
 </a>
-<a class="autre" href="https://github.com/nadyaportfolio/python-saisonnalite-ventes">
+<a class="autre" href="https://github.com/nadyaportfolio/python-pics-de-vente">
 <span class="autre__outil"><i class="fab fa-python"></i> Python</span>
 <span class="autre__texte"><span class="autre__titre">Saisonnalité des ventes de fruits et légumes</span><span class="autre__phrase">Anticiper les pics saisonniers pour organiser l'entrepôt.</span></span>
 <span class="autre__lien">Voir le projet →</span>
