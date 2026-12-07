@@ -54,9 +54,10 @@ THEMES = [
 
 NB_JOURS = 8
 NB_ARTICLES_MAX = 25
-# "gemini-flash-latest" suit toujours la dernière version de Gemini Flash :
+# Les noms "latest" suivent toujours la dernière version de Gemini :
 # le script ne casse pas quand Google retire un ancien modèle.
-MODELE = "gemini-flash-latest"
+# Si le premier modèle est surchargé, le script essaie le second, plus léger.
+MODELES = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 URL_MODELE = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 FICHIER_SORTIE = "_data/veille_selection.json"
 
@@ -167,36 +168,38 @@ Réponds uniquement en JSON : {{"numero": <numéro de l'article>, "resume": "<ph
 Articles :
 {liste}"""
 
-requete = urllib.request.Request(
-    URL_MODELE,
-    data=json.dumps({
-        "model": MODELE,
-        "messages": [{"role": "user", "content": consigne}],
-        "temperature": 0.2,
-        "stream": False,
-    }).encode("utf-8"),
-    headers={
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + cle,
-    },
-    method="POST",
-)
-# Le modèle est parfois lent ou surchargé : jusqu'à 3 essais, avec une pause entre deux.
+# Le modèle est parfois lent ou surchargé : 2 essais par modèle, avec une pause entre deux.
 corps = ""
-for essai in range(1, 4):
-    try:
-        with urllib.request.urlopen(requete, timeout=180) as reponse:
-            corps = reponse.read().decode("utf-8")
-            print("Statut de la réponse :", reponse.status)
-    except Exception as erreur:
-        print("Essai", essai, "sans réponse du modèle :", erreur)
+for modele in MODELES:
+    requete = urllib.request.Request(
+        URL_MODELE,
+        data=json.dumps({
+            "model": modele,
+            "messages": [{"role": "user", "content": consigne}],
+            "temperature": 0.2,
+            "stream": False,
+        }).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + cle,
+        },
+        method="POST",
+    )
+    for essai in range(1, 3):
+        try:
+            with urllib.request.urlopen(requete, timeout=180) as reponse:
+                corps = reponse.read().decode("utf-8")
+                print("Modèle", modele, "- statut de la réponse :", reponse.status)
+        except Exception as erreur:
+            print("Modèle", modele, "- essai", essai, "sans réponse :", erreur)
+        if corps.strip() != "":
+            break
+        time.sleep(30)
     if corps.strip() != "":
         break
-    if essai < 3:
-        time.sleep(60)
 
 if corps.strip() == "":
-    print("Le modèle n'a pas répondu après 3 essais : la sélection précédente reste affichée.")
+    print("Aucun modèle n'a répondu : la sélection précédente reste affichée.")
     raise SystemExit(0)
 resultat = json.loads(corps)
 
