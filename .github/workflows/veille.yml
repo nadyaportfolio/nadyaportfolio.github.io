@@ -36,6 +36,7 @@ jobs:
             echo "Pas de nouvelle sélection."
           else
             git commit -m "Veille : sélection du $(date +%d/%m/%Y)"
+            git pull --rebase origin master   # récupère les changements faits pendant le lancement
             git push
           fi
 
