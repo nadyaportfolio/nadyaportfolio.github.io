@@ -12,6 +12,7 @@ import datetime
 import json
 import os
 import re
+import time
 import urllib.request
 
 import feedparser
@@ -180,13 +181,23 @@ requete = urllib.request.Request(
     },
     method="POST",
 )
-with urllib.request.urlopen(requete, timeout=120) as reponse:
-    corps = reponse.read().decode("utf-8")
-    print("Statut de la réponse :", reponse.status)
+# Le modèle est parfois lent ou surchargé : jusqu'à 3 essais, avec une pause entre deux.
+corps = ""
+for essai in range(1, 4):
+    try:
+        with urllib.request.urlopen(requete, timeout=180) as reponse:
+            corps = reponse.read().decode("utf-8")
+            print("Statut de la réponse :", reponse.status)
+    except Exception as erreur:
+        print("Essai", essai, "sans réponse du modèle :", erreur)
+    if corps.strip() != "":
+        break
+    if essai < 3:
+        time.sleep(60)
 
 if corps.strip() == "":
-    print("Le modèle n'a rien renvoyé : la sélection précédente reste affichée.")
-    raise SystemExit(1)
+    print("Le modèle n'a pas répondu après 3 essais : la sélection précédente reste affichée.")
+    raise SystemExit(0)
 resultat = json.loads(corps)
 
 texte = resultat["choices"][0]["message"]["content"]
