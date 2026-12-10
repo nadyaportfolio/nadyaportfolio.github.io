@@ -10,7 +10,7 @@ projets_top:
     alt: "Aperçu du tableau de bord trieuse"
     title: "Sorties, retours et investissement dans une trieuse"
     excerpt: "Analyse des sorties et des retours pour décider d'investir ou non dans une trieuse."
-    url: "https://github.com/nadyaportfolio/powerbi-retours-produits-usine"
+    url: "/projets/trieuse/"
     btn_label: "Voir le projet →"
     btn_class: "btn--primary"
   - image_path: /assets/images/p5-remboursements.png
