@@ -47,6 +47,3 @@ classes: wide
 <li>donner un chiffre qu'on peut croire</li>
 <li>tenir un engagement jusqu'au bout</li>
 </ul>
-<p class="b-work"><strong>Ce que je travaille :</strong> me mettre en avant.</p>
-<p class="b-work"><strong>Bon à savoir :</strong> en réunion, J'ai besoin d'écouter, d'analyser et de construire ma réflexion. Ma discrétion ne signifie pas un manque d'intérêt : je peux être très impliquée sans chercher à occuper le devant de la scène.</p>
-<p class="humain__source">D'après mon profil Insights Discovery (coordinatrice / supportrice), mai 2025.</p>
