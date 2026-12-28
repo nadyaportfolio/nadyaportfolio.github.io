@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-21",
-  "date_affichee": "21 décembre 2026",
-  "theme": "supply-chain",
-  "theme_nom": "Supply chain",
-  "titre": "Comment Decathlon utilise l’IA pour affiner ses prévisions",
-  "url": "https://supplychainmagazine.fr/comment-decathlon-utilise-lia-pour-affiner-ses-previsions/",
-  "source": "Supply Chain Magazine",
-  "resume": "Decathlon déploie un moteur d'intelligence artificielle interne pour affiner ses prévisions de vente, réduisant les stocks tout en améliorant la disponibilité en magasin."
+  "date": "2026-12-28",
+  "date_affichee": "28 décembre 2026",
+  "theme": "industrie-futur",
+  "theme_nom": "Industrie du futur",
+  "titre": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+  "url": "https://spectrum.ieee.org/analog-ai-chips",
+  "source": "IEEE Spectrum",
+  "resume": "Les processeurs analogiques traitent les calculs d'intelligence artificielle directement dans la memoire pour reduire la consommation energetique des centres de donnees."
 }
